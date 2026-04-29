@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon ERP | Hyper-Modern Academic Dashboard</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AMCharts 5 -->
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/radar.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+    
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Modern Sidebar -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo-icon"></div>
+            <span style="font-size: 1.5rem; font-weight: 800; color:var(--text-primary);">HORIZON</span>
+        </div>
+        
+        <ul class="sidebar-nav">
+            <li class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Main Dashboard</span>
+            </li>
+            <li class="nav-item">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Student Analytics</span>
+            </li>
+            <li class="nav-item">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Departmental View</span>
+            </li>
+            <li class="nav-item">
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Financial Portal</span>
+            </li>
+            <li class="nav-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Growth Metrics</span>
+            </li>
+            <li class="nav-item" style="margin-top: 100px;">
+                <i class="fa-solid fa-gear"></i>
+                <span>System Settings</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+        <header>
+            <div class="header-info">
+                <p class="breadcrumb">Overview / Current Academic Year</p>
+                <h1 class="header-title">Market Intel & Stats</h1>
+            </div>
+            
+            <div class="top-bar-actions">
+                <div class="search-section">
+                    <input type="text" placeholder="Search analytics..." class="search-input">
+                </div>
+                
+                <select id="viewFilter" class="btn-filter">
+                    <option value="all">Comprehensive Overview</option>
+                    <option value="cse">Computer Science</option>
+                    <option value="ece">Electronics</option>
+                    <option value="mech">Mechanical</option>
+                    <option value="civil">Civil Engineering</option>
+                </select>
+
+                <div class="user-profile" style="display:flex; align-items:center; gap:12px; border-left:1px solid #eee; padding-left:15px; margin-left:10px;">
+                    <span style="font-weight:600; font-size:0.9rem;">Mark Stevens</span>
+                    <div style="width:40px; height:40px; background:#4318ff; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI Summary Stats -->
+        <div class="dashboard-grid">
+            
+            <div class="kpi-card hover-scale">
+                <div class="icon-box" style="background:#f4f7fe; color:#4318ff;"><i class="fa-solid fa-users"></i></div>
+                <div class="kpi-info">
+                    <h4>Total Students</h4>
+                    <p id="totalStudents">750</p>
+                    <span style="color:#05cd99; font-size:0.75rem; font-weight:700;">+12.4% <i class="fa-solid fa-arrow-trend-up"></i></span>
+                </div>
+            </div>
+
+            <div class="kpi-card hover-scale">
+                <div class="icon-box" style="background:#e9fbf3; color:#05cd99;"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                <div class="kpi-info">
+                    <h4>Revenue Collected</h4>
+                    <p id="totalFees">₹89.5L</p>
+                    <span style="color:#05cd99; font-size:0.75rem; font-weight:700;">+8.2% <i class="fa-solid fa-arrow-trend-up"></i></span>
+                </div>
+            </div>
+
+            <div class="kpi-card hover-scale">
+                <div class="icon-box" style="background:#fff4e5; color:#ffb547;"><i class="fa-solid fa-user-check"></i></div>
+                <div class="kpi-info">
+                    <h4>Avg. Attendance</h4>
+                    <p id="avgAttendance">79.5%</p>
+                    <span style="color:#ee5d50; font-size:0.75rem; font-weight:700;">-2.1% <i class="fa-solid fa-arrow-trend-down"></i></span>
+                </div>
+            </div>
+
+            <div class="kpi-card hover-scale">
+                <div class="icon-box" style="background:#f0e9ff; color:#985eff;"><i class="fa-solid fa-briefcase"></i></div>
+                <div class="kpi-info">
+                    <h4>Placement Rate</h4>
+                    <p id="placementRate">90%</p>
+                    <span style="color:#05cd99; font-size:0.75rem; font-weight:700;">+15% <i class="fa-solid fa-arrow-trend-up"></i></span>
+                </div>
+            </div>
+
+            <!-- ROW 2: Major Insights -->
+            <div class="main-chart-card">
+                <div class="card-header">
+                    <div class="chart-title">
+                        <h2>New Student Admissions</h2>
+                        <p>Monthly distribution profile</p>
+                    </div>
+                </div>
+                <div id="admissionChart" class="chart-container"></div>
+            </div>
+
+            <div class="main-chart-card" style="grid-column: span 2;">
+                <div class="card-header">
+                    <div class="chart-title">
+                        <h2>Departmental Metrics</h2>
+                        <p>Performance vs Distribution</p>
+                    </div>
+                </div>
+                <div id="attendanceChart" class="chart-container"></div>
+            </div>
+
+            <!-- ROW 3: Secondary Insights -->
+            <div class="small-card hover-scale" style="grid-column: span 1;">
+                <div class="card-header"><h2>Distribution</h2></div>
+                <div id="deptChart" class="chart-container"></div>
+            </div>
+
+            <div class="main-chart-card" style="grid-column: span 2;">
+                <div class="card-header">
+                    <div class="chart-title">
+                        <h2>Financial Growth</h2>
+                        <p>Monthly fee collection tracking</p>
+                    </div>
+                </div>
+                <div id="feeChart" class="chart-container"></div>
+            </div>
+
+            <div class="small-card hover-scale">
+                <div class="card-header"><h2>Career Success</h2></div>
+                <div id="placementChart" class="chart-container"></div>
+            </div>
+
+            <!-- ROW 4: Advanced Interactive Data Grid -->
+            <div class="main-chart-card" style="grid-column: span 4; margin-top: 20px;">
+                <div class="card-header">
+                    <div class="chart-title">
+                        <h2>Analytics Intelligence Grid</h2>
+                        <p>Detailed performance ledger for all departments</p>
+                    </div>
+                </div>
+                <div class="data-card-body">
+                    <table id="performanceGrid" class="display" style="width:100%; border:none;">
+                        <thead>
+                            <tr style="background:#f4f7fe; color:var(--text-primary);">
+                                <th>Department</th>
+                                <th>Students Registered</th>
+                                <th>Share of Total</th>
+                                <th>Attendance %</th>
+                                <th>Placement Ratio</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Computer Science (CSE)</td>
+                                <td>300</td>
+                                <td>40%</td>
+                                <td>85%</td>
+                                <td>90%</td>
+                                <td><span style="background:#e9fbf3; color:#05cd99; padding:5px 12px; border-radius:10px; font-weight:700;">Excellent</span></td>
+                            </tr>
+                            <tr>
+                                <td>Electronics (ECE)</td>
+                                <td>200</td>
+                                <td>26.6%</td>
+                                <td>78%</td>
+                                <td>85%</td>
+                                <td><span style="background:#f4f7fe; color:#4318ff; padding:5px 12px; border-radius:10px; font-weight:700;">Stable</span></td>
+                            </tr>
+                            <tr>
+                                <td>Mechanical (MECH)</td>
+                                <td>150</td>
+                                <td>20%</td>
+                                <td>80%</td>
+                                <td>70%</td>
+                                <td><span style="background:#fff4e5; color:#ffb547; padding:5px 12px; border-radius:10px; font-weight:700;">Moderate</span></td>
+                            </tr>
+                            <tr>
+                                <td>Civil Engineering (CIVIL)</td>
+                                <td>100</td>
+                                <td>13.3%</td>
+                                <td>75%</td>
+                                <td>60%</td>
+                                <td><span style="background:#fef1f2; color:#ef4444; padding:5px 12px; border-radius:10px; font-weight:700;">Under Watch</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ROW 5: Monthly Performance Ledger (More rows for pagination demo) -->
+            <div class="main-chart-card" style="grid-column: span 4; margin-top: 20px;">
+                <div class="card-header">
+                    <div class="chart-title">
+                        <h2>Monthly Trend Repository</h2>
+                        <p>Complete historical ledger of admissions and fee collection</p>
+                    </div>
+                </div>
+                <div class="data-card-body">
+                    <table id="monthlyGrid" class="display" style="width:100%; border:none;">
+                        <thead>
+                            <tr style="background:#f4f7fe; color:var(--text-primary);">
+                                <th>Month</th>
+                                <th>Admissions Count</th>
+                                <th>Fee Collected (Lakhs)</th>
+                                <th>Trend State</th>
+                                <th>Growth Index</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>January</td><td>120</td><td>10L</td><td><span style="color:#05cd99;"><i class="fa-solid fa-arrow-up"></i> Baseline</span></td><td>1.0x</td></tr>
+                            <tr><td>February</td><td>150</td><td>12L</td><td><span style="color:#05cd99;"><i class="fa-solid fa-arrow-up"></i> Growth</span></td><td>1.2x</td></tr>
+                            <tr><td>March</td><td>180</td><td>15L</td><td><span style="color:#05cd99;"><i class="fa-solid fa-arrow-up"></i> Peak</span></td><td>1.5x</td></tr>
+                            <tr><td>April</td><td>160</td><td>14L</td><td><span style="color:#ffb547;"><i class="fa-solid fa-minus"></i> Plateau</span></td><td>1.4x</td></tr>
+                            <tr><td>May</td><td>200</td><td>18L</td><td><span style="color:#05cd99;"><i class="fa-solid fa-arrow-up-long"></i> High Growth</span></td><td>1.8x</td></tr>
+                            <tr><td>June</td><td>220</td><td>20L</td><td><span style="color:#4318ff;"><i class="fa-solid fa-star"></i> Record High</span></td><td>2.0x</td></tr>
+                            <tr><td>July</td><td>210</td><td>19L</td><td><span style="color:#ffb547;"><i class="fa-solid fa-arrow-down"></i> Slight Dip</span></td><td>1.9x</td></tr>
+                            <tr><td>August</td><td>240</td><td>22L</td><td><span style="color:#05cd99;"><i class="fa-solid fa-arrow-up"></i> Resurgence</span></td><td>2.2x</td></tr>
+                            <tr><td>September</td><td>260</td><td>25L</td><td><span style="color:#05cd99;"><i class="fa-solid fa-bolt"></i> Peak Intake</span></td><td>2.5x</td></tr>
+                            <tr><td>October</td><td>230</td><td>21L</td><td><span style="color:#ffb547;"><i class="fa-solid fa-minus"></i> Stable</span></td><td>2.1x</td></tr>
+                            <tr><td>November</td><td>215</td><td>20L</td><td><span style="color:#ffb547;"><i class="fa-solid fa-minus"></i> Balanced</span></td><td>2.0x</td></tr>
+                            <tr><td>December</td><td>250</td><td>24L</td><td><span style="color:#4318ff;"><i class="fa-solid fa-award"></i> Year-End Peak</span></td><td>2.4x</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
